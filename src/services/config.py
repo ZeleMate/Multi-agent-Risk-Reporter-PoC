@@ -341,16 +341,3 @@ def get_config() -> AppConfig:
     if _app_config is None:
         _app_config = ConfigManager.load_config()
     return _app_config
-
-
-def reload_config() -> AppConfig:
-    """Reload configuration from files."""
-    global _app_config
-    _app_config = ConfigManager.load_config()
-    return _app_config
-
-
-def validate_current_config() -> list[str]:
-    """Validate the current configuration."""
-    config = get_config()
-    return ConfigManager.validate_config(config)

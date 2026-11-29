@@ -16,34 +16,24 @@ classifiers = [
 ]
 
 dependencies = [
-    # Core LangGraph and LLM dependencies
+    # LangGraph pipeline and LLM calls
     "langgraph>=0.2.0",
-    "langchain>=0.2.0",
+    "langchain-core>=1.8.4",
     "langchain-openai>=0.1.0",
     "openai>=1.0.0",
-
-    # Vector store and retrieval
+    # Vector store and embeddings (src/retrieval loads the model with transformers)
     "chromadb>=0.4.0",
-    "sentence-transformers>=2.0.0",
-
-    # Data processing and utilities
-    "pandas>=2.0.0",
+    "torch>=2.15.0",
+    "transformers>=5.24.0",
+    # Config and environment
     "pyyaml>=6.0",
-    "pydantic>=2.0.0",
     "python-dotenv>=1.0.0",
-
-    # Text processing
-    "regex>=2023.0.0"
 ]
 
 [project.optional-dependencies]
 # Local extras only; CI installs the `dev` dependency group below.
 dev = [
-    "mkdocs>=1.5.0",
-    "mkdocs-material>=9.0.0",
     "pre-commit>=3.0.0",
-    "ipython>=8.0.0",
-    "jupyter>=1.0.0",
 ]
 
 [dependency-groups]
@@ -51,7 +41,6 @@ dev = [
 dev = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
-    "pytest-mock>=3.10.0",
     "ruff>=0.1.0",
     "mypy>=1.0.0",
     "bandit>=1.7.0",

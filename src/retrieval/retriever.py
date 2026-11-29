@@ -215,22 +215,6 @@ class HybridRetriever:
             logger.error(f"Retrieval failed: {e}")
             return []
 
-    def get_collection_stats(self) -> dict[str, Any]:
-        if self.collection is None:
-            return {
-                "collection_name": self.collection_name,
-                "total_chunks": 0,
-            }
-
-        try:
-            return {
-                "collection_name": self.collection_name,
-                "total_chunks": self.collection.count(),
-            }
-        except Exception as e:
-            logger.error(f"Failed to get stats: {e}")
-            return {}
-
 
 def create_retriever(
     vectorstore_dir: str = ".vectorstore",

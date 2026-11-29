@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   import-smoke:
-    name: import smoke (langgraph, langchain, chromadb, openai)
+    name: import smoke (langgraph, langchain-core, chromadb, openai, transformers)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -31,7 +31,7 @@ jobs:
         run: |
           uv run python - <<'PY'
           import importlib
-          for m in ["langgraph", "langchain", "chromadb", "openai"]:
+          for m in ["langgraph", "langchain_core", "langchain_openai", "chromadb", "openai", "transformers"]:
               importlib.import_module(m)
           print("Core imports OK")
           PY
