@@ -98,15 +98,3 @@ class PIIRedactor:
             redacted["emails"] = [self.redact_email_data(email) for email in redacted["emails"]]
 
         return redacted
-
-
-def redact_pii_from_text(text: str) -> str:
-    """Convenience function to redact PII from text."""
-    redactor = PIIRedactor()
-    return redactor.redact_text(text)
-
-
-def redact_pii_from_data(data: dict[str, Any]) -> dict[str, Any]:
-    """Convenience function to redact PII from data."""
-    redactor = PIIRedactor()
-    return redactor.redact_thread_data(data)

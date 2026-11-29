@@ -57,22 +57,6 @@ class ThreadData(TypedDict, total=False):
     emails: list[EmailData]
 
 
-class SearchResult(TypedDict):
-    id: str
-    text: str
-    metadata: dict[str, Any]
-    score: float
-    rank: int
-
-
-class PipelineState(TypedDict, total=False):
-    chunks: list[Chunk]
-    candidates: list[FlagItem]
-    verified: list[FlagItem]
-    report: str
-    config: dict[str, Any]
-
-
 # Agent response types
 class AnalyzerResponse(TypedDict):
     items: list[FlagItem]
@@ -92,10 +76,3 @@ class ModelConfig(TypedDict, total=False):
     chat_model: str
     temperature: float
     max_output_tokens: int
-
-
-class PipelineConfig(TypedDict, total=False):
-    retrieval: dict[str, Any]
-    flags: dict[str, Any]
-    scoring: dict[str, Any]
-    report: dict[str, Any]
