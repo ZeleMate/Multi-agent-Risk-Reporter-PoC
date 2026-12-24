@@ -41,3 +41,23 @@ reason = "soupsieve 2.10 is the Python 3.11 fork of the lock (4.x needs 3.12+), 
 id = "GHSA-5cjw-f85j-cv6r"
 ignoreUntil = 2026-12-14
 reason = "tornado open redirect in the local-only jupyter dev extra. The fix (6.6.1, 2026-11-09) is still inside the 7-day uv cooldown; lock it after that."
+
+[[IgnoredVulns]]
+id = "GHSA-x24x-6cph-g679"
+ignoreUntil = 2027-01-23
+reason = "orjson 3.13.0, no fixed release yet. Reached through chromadb's HTTP server and client, langgraph-sdk's HTTP client and LangSmith tracing; this app uses the embedded PersistentClient and a local graph, and sets up no tracing. Don't turn LangSmith tracing on while this entry is here."
+
+[[IgnoredVulns]]
+id = "GHSA-gxwc-9pfr-x84p"
+ignoreUntil = 2027-01-23
+reason = "orjson 3.13.0, no fixed release yet. Reached through chromadb's HTTP server and client, langgraph-sdk's HTTP client and LangSmith tracing; this app uses the embedded PersistentClient and a local graph, and sets up no tracing. Don't turn LangSmith tracing on while this entry is here."
+
+[[IgnoredVulns]]
+id = "GHSA-xx49-6mph-j9xm"
+ignoreUntil = 2027-01-23
+reason = "orjson 3.13.0, no fixed release yet. Reached through chromadb's HTTP server and client, langgraph-sdk's HTTP client and LangSmith tracing; this app uses the embedded PersistentClient and a local graph, and sets up no tracing. Don't turn LangSmith tracing on while this entry is here."
+
+[[IgnoredVulns]]
+id = "GHSA-8w9h-qcf8-jg86"
+ignoreUntil = 2027-01-23
+reason = "orjson 3.13.0, no fixed release yet. Reached through chromadb's HTTP server and client, langgraph-sdk's HTTP client and LangSmith tracing; this app uses the embedded PersistentClient and a local graph, and sets up no tracing. Don't turn LangSmith tracing on while this entry is here."
