@@ -1,4 +1,4 @@
-# Threat model — Multi-agent-Risk-Reporter-PoC
+# Threat model for Multi-agent-Risk-Reporter-PoC
 
 Living document. Update it when a new entry point, data store, external service is added. Last reviewed: _YYYY-MM-DD_.
 
