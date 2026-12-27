@@ -8,7 +8,6 @@ Following the OWASP Secrets Management Cheat Sheet: centralise, prefer short-liv
 |---|---|---|---|
 | `SONARQUBE_TOKEN` | Local environment (keychain), never in the repo | `.mcp.json` | yearly |
 | `RELEASE_PLEASE_TOKEN` (not needed while `release.yml` is disabled) | GitHub Actions secret | `release.yml` | fine-grained PAT, ≤ 1 year |
-| `TEMPLATE_READ_TOKEN` (only if the template repo is private) | GitHub Actions secret | `template-update.yml` | fine-grained PAT, contents:read on the template repo, ≤ 1 year |
 
 The machine-readable list is `.github/secret-requirements.json`; `scripts/bootstrap-github.sh` reads it, and with `--check` reports a needed secret that isn't set.
 
