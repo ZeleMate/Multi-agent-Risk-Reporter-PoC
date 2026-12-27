@@ -1,22 +1,27 @@
 version: 2
+# A quiet repo (the `quiet` answer): monthly, and no major version updates. Security updates ignore both and
+# come as soon as there is a fix. Work starts again with `copier update -d quiet=false`.
 updates:
-  # Copier for template-update.yml (.copier/uv.lock), locked apart from the app.
+  # Copier for template updates (.copier/uv.lock), locked apart from the app.
   - package-ecosystem: uv
     directory: /.copier
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 7
     groups:
       ci-tools:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: ci
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     # Third-party actions wait 7 days. The central workflows are our own, so they don't.
     cooldown:
       default-days: 7
@@ -25,15 +30,18 @@ updates:
       # Apart from `actions`, so a red central bump doesn't block unrelated updates.
       central-workflows:
         patterns: ["ZeleMate/workflows*"]
+      # Apart, because it decides what merges on its own, so it never does (dependabot-automerge.yml).
+      fetch-metadata:
+        patterns: ["dependabot/fetch-metadata*"]
       # Apart, because they hold the release credentials and never merge on their own either.
       release-credentials:
         patterns: ["googleapis/release-please-action*", "pypa/gh-action-pypi-publish*", "rust-lang/crates-io-auth-action*"]
       actions:
         patterns: ["*"]
-        exclude-patterns: ["ZeleMate/workflows*", "googleapis/release-please-action*", "pypa/gh-action-pypi-publish*", "rust-lang/crates-io-auth-action*"]
+        exclude-patterns: ["ZeleMate/workflows*", "dependabot/fetch-metadata*", "googleapis/release-please-action*", "pypa/gh-action-pypi-publish*", "rust-lang/crates-io-auth-action*"]
     ignore:
       # A major central release needs caller edits, so it arrives with a template update.
-      - dependency-name: "ZeleMate/workflows*"
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     commit-message:
       prefix: ci
@@ -42,24 +50,30 @@ updates:
   - package-ecosystem: pre-commit
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 7
     groups:
       pre-commit-hooks:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: ci
 
   - package-ecosystem: uv
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 7
       semver-major-days: 14
     groups:
       python-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: deps
